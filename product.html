@@ -2052,10 +2052,49 @@ else {
         data.color || "-";  
   
   
-    document.getElementById(  
-        "productSize"  
-    ).textContent =  
-        data.size || "-";  
+        /* =========================
+       SIZE / DIMENSION - SEPARATE ROWS
+    ========================= */
+
+    const productSizeElement =
+        document.getElementById("productSize");
+
+    productSizeElement.innerHTML = "";
+
+    const sizeText =
+        String(data.size || "").trim();
+
+    const sizeRows =
+        sizeText.match(/\([^()]*\)/g);
+
+    if (sizeRows && sizeRows.length > 0) {
+
+        sizeRows.forEach(function(size, index) {
+
+            const row = document.createElement("div");
+
+            row.textContent =
+                size.replace(/^\(|\)$/g, "").trim();
+
+            row.style.padding = "8px 0";
+
+            if (index < sizeRows.length - 1) {
+
+                row.style.borderBottom =
+                    "1px solid #eeeeee";
+
+            }
+
+            productSizeElement.appendChild(row);
+
+        });
+
+    } else {
+
+        productSizeElement.textContent =
+            sizeText || "-";
+
+    }
   
   
     document.getElementById(  
