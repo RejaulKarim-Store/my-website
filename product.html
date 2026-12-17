@@ -3906,6 +3906,44 @@ discountPrice: selectedPriceDetails.discountPrice,
   
     }  
 );  
+
+
+
+/* =========================
+   WHATSAPP PRODUCT SHARE
+========================= */
+
+const whatsappShareButton =
+    document.getElementById("whatsappShareButton");
+
+if (whatsappShareButton) {
+
+    whatsappShareButton.addEventListener("click", function(event) {
+
+        event.preventDefault();
+
+        const productName =
+            currentProduct.name || "RK Store Product";
+
+        const productLink =
+            window.location.href;
+
+        const message =
+            "Product: " + productName +
+            "\n\nView Product:\n" + productLink;
+
+        const whatsappURL =
+            "https://wa.me/8801609201437?text=" +
+            encodeURIComponent(message);
+
+        window.open(whatsappURL, "_blank");
+
+    });
+
+}
+
+
+
 /* =====================================================  
    FIRST LOAD  
 ===================================================== */  
